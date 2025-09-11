@@ -17,14 +17,14 @@ export default function LoginForm() {
     e.preventDefault()
     setError(null)
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
       if (error) {
         setError(error.message)
       } else {
-        router.replace('/dashboard')
+        router.push('/dashboard')
       }
     } catch (error: any) {
       setError(error.message)
